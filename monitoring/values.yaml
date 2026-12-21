@@ -1,0 +1,13 @@
+prometheus:
+  prometheusSpec:
+    retention: 6h
+    scrapeInterval: 15s
+grafana:
+  enabled: true
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+  # The chart provisions its Prometheus datasource.
+alertmanager:
+  enabled: false

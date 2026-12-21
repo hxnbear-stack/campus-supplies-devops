@@ -1,0 +1,9 @@
+__pycache__/
+*.db*
+results/
+.env
+
+.ci/
+.DS_Store
+tmp*/
+.ci-wheels/

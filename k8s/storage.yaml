@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata: {name: campus-lab-data}
+spec:
+  storageClassName: ""
+  capacity: {storage: 1Gi}
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  claimRef: {namespace: campus-lab, name: data}
+  hostPath: {path: /data/campus-lab, type: DirectoryOrCreate}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: data}
+spec:
+  storageClassName: ""
+  volumeName: campus-lab-data
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}

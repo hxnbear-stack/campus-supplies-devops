@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Service
+metadata: {name: orders, labels: {app: orders}}
+spec:
+  selector: {app: orders}
+  ports: [{name: http, port: 8080, targetPort: http}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: orders}
+spec:
+  replicas: 2
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app: orders}}
+  template:
+    metadata: {labels: {app: orders, suite: campus}}
+    spec:
+      containers:
+        - name: orders
+          image: PREFIX-orders:TAG
+          ports: [{name: http, containerPort: 8080}]
+          resources:
+            requests: {cpu: 100m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            timeoutSeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            timeoutSeconds: 3

@@ -1,0 +1,39 @@
+grafana:
+  testFramework:
+    enabled: false
+  downloadDashboards:
+    enabled: false
+  env:
+    GF_PLUGINS_PREINSTALL_DISABLED: "true"
+    GF_ANALYTICS_REPORTING_ENABLED: "false"
+    GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+  defaultDashboardsEnabled: false
+  sidecar:
+    dashboards:
+      enabled: false
+    datasources:
+      enabled: false
+  dashboardProviders:
+    dashboardproviders.yaml:
+      apiVersion: 1
+      providers:
+        - name: campus
+          orgId: 1
+          type: file
+          disableDeletion: true
+          options:
+            path: /var/lib/grafana/dashboards/default
+  datasources:
+    datasources.yaml:
+      apiVersion: 1
+      datasources:
+        - name: Prometheus
+          type: prometheus
+          uid: prometheus
+          access: proxy
+          url: http://campus-kube-prometheus-sta-prometheus.campus-lab.svc:9090
+          isDefault: true
+          editable: false
+  dashboardsConfigMaps:
+    default: campus-dashboard

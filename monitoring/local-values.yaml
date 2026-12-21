@@ -1,0 +1,36 @@
+# Overlay monitoring/values.yaml for the future dedicated local Minikube profile.
+# Resource budgets are starting points and have not been tested in the cluster.
+defaultRules:
+  create: false
+prometheus:
+  prometheusSpec:
+    retention: 2h
+    retentionSize: 500MB
+    resources:
+      requests: {cpu: 100m, memory: 256Mi}
+      limits: {cpu: 600m, memory: 640Mi}
+grafana:
+  service:
+    type: ClusterIP
+  persistence:
+    enabled: false
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {cpu: 400m, memory: 384Mi}
+  sidecar:
+    resources:
+      requests: {cpu: 10m, memory: 32Mi}
+      limits: {cpu: 100m, memory: 96Mi}
+prometheusOperator:
+  resources:
+    requests: {cpu: 30m, memory: 64Mi}
+    limits: {cpu: 300m, memory: 192Mi}
+kube-state-metrics:
+  resources:
+    requests: {cpu: 30m, memory: 64Mi}
+    limits: {cpu: 250m, memory: 192Mi}
+# Kubelet/cAdvisor still supplies pod CPU and memory.
+nodeExporter:
+  enabled: false
+windowsMonitoring:
+  enabled: false

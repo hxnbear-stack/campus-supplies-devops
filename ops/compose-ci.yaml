@@ -1,0 +1,10 @@
+services:
+  tests:
+    command:
+      - sh
+      - -ec
+      - |
+        bash ops/cached-python.sh -m pytest tests/browser.py --junitxml=results/browser.xml
+networks:
+  default:
+    internal: true

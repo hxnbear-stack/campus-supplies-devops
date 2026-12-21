@@ -1,0 +1,26 @@
+services:
+  db:
+    image: ${PREFIX}-db:${TAG}
+  orders:
+    image: ${PREFIX}-orders:${TAG}
+  catalog:
+    image: ${PREFIX}-catalog:${TAG}
+  web:
+    image: ${PREFIX}-web:${TAG}
+  browser:
+    image: selenium/standalone-chromium:4.29.0-20250303
+    shm_size: 2gb
+  tests:
+    image: python:3.13.7-slim-bookworm
+    working_dir: /repo
+    volumes:
+      - .:/repo
+    command: >
+      sh -ec "pip install -r tests/requirements.txt &&
+      python -m pytest tests/browser.py --junitxml=results/browser.xml"
+  locust:
+    image: locustio/locust:2.32.10
+    profiles: [load]
+    volumes:
+      - ./tests:/test:ro
+      - ${LOCUST_RESULT_DIRECTORY:-./results}:/results
