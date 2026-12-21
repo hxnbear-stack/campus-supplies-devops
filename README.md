@@ -46,3 +46,5 @@ The Jenkins agent label is `campus-linux`. With the `RUN_EXTERNAL_LAB` parameter
 - holds the cluster for 15 minutes for screenshots, then removes it.
 
 Builds are triggered by a GitHub push webhook.
+
+The Jenkins controller runs on an AWS EC2 free-tier instance; pushes to `main` trigger it through a GitHub webhook.
